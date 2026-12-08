@@ -162,6 +162,8 @@ def analyze_image(uploaded_file):
     # 3. GPS Location Coordinates -> Google Maps Link
     gps_ifd = exif_data.get_ifd(0x8825) if exif_data else {}
     gps_link = None
+    lat = None
+    lon = None
     if gps_ifd and 2 in gps_ifd and 4 in gps_ifd:
         try:
             def to_deg(val):
@@ -177,12 +179,11 @@ def analyze_image(uploaded_file):
                 lon = -lon
                 
             if not (math.isnan(lat) or math.isnan(lon)):
-                gps_link = f"https://google.com{lat:.6f},{lon:.6f}"
+                gps_link = "https://google.com" + f"{lat:.6f},{lon:.6f}"
         except Exception:
-            gps_link = None,
+            gps_link = None
             lat = None
             lon = None
-
 
 
     # 4. Top 5 Dominant Colors (HEX Codes)
@@ -231,9 +232,9 @@ def analyze_image(uploaded_file):
         "aperture": aperture_str,
         "shutter": shutter_str,
         "focal": focal_str,
-        "gps_link": None,
-        "lat": None,
-        "lon": None,
+        "gps_link": gps_link,
+        "lat": lat,
+        "lon": lon,
         "dominant_colors": dominant_hex
     }
 
